@@ -1,0 +1,59 @@
+CONCLUSIONES API - DEMOBLAZE
+============================
+
+Proyecto: DemoBlaze Cypress Automation
+Fecha: 18 de junio de 2026
+Resultado: 4/4 pruebas API exitosas
+Tiempo aproximado: 5 segundos
+
+Resumen
+-------
+Las pruebas API cubren los flujos principales de registro y autenticacion. La suite esta estable, pero la API de DemoBlaze no sigue completamente convenciones REST.
+
+Endpoints probados
+------------------
+| Metodo | Endpoint | Validacion |
+|--------|----------|------------|
+| POST | /signup | Registro exitoso y usuario duplicado |
+| POST | /login | Login valido y credenciales invalidas |
+
+Hallazgos
+---------
+1. Respuestas no estandar
+   La API puede devolver texto plano en lugar de JSON. Por eso las pruebas usan parsing flexible.
+
+2. HTTP 200 para errores
+   Algunos errores funcionales tambien responden con codigo 200. La validacion debe revisar el contenido del body.
+
+3. Mensajes variables
+   Los errores esperados incluyen mensajes como "User does not exist.", "Wrong password." y "This user already exist.".
+
+4. Token de autenticacion
+   El login exitoso devuelve un token con prefijo "Auth_token:" y contenido codificado en Base64.
+
+Casos ejecutados
+----------------
+| ID | Caso | Resultado |
+|----|------|-----------|
+| TC-API-001 | Signup exitoso | Exitoso |
+| TC-API-002 | Usuario duplicado | Exitoso |
+| TC-API-003 | Login exitoso | Exitoso |
+| TC-API-004 | Login invalido | Exitoso |
+
+Ajustes implementados
+---------------------
+- Parsing flexible para respuestas string o JSON.
+- Validacion por contenido cuando el status HTTP no diferencia errores.
+- Logs con status, body y tipo de respuesta.
+- Integracion con Allure mediante steps, tags y adjuntos.
+
+Recomendaciones
+---------------
+- Agregar pruebas con campos vacios y caracteres especiales.
+- Incluir escenarios de usuario inexistente.
+- Validar expiracion o formato del token si la API lo permite.
+- Agregar pruebas basicas de seguridad y performance.
+
+Conclusion
+----------
+La suite API cumple su objetivo: valida los flujos criticos y documenta las particularidades de la API. El principal punto a tener en cuenta es que las pruebas deben validar mensajes y contenido, no solo codigos HTTP.

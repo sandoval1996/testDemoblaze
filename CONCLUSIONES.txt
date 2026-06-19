@@ -1,0 +1,69 @@
+CONCLUSIONES E2E - DEMOBLAZE
+============================
+
+Proyecto: DemoBlaze Cypress Automation
+Fecha: 18 de junio de 2026
+Framework: Cypress 12.17.4
+Patron: Page Object Model
+Resultado: 3/3 pruebas E2E exitosas
+
+Resumen
+-------
+La automatizacion E2E valida el flujo principal de compra en DemoBlaze. La suite quedo funcional, mas mantenible y con evidencias visuales mediante screenshots y reportes Allure.
+
+Casos cubiertos
+---------------
+| ID | Caso | Validacion principal |
+|----|------|----------------------|
+| TC-001 | Compra completa | Agregar productos, checkout y confirmacion |
+| TC-002 | Carrito | Productos, precios y total |
+| TC-003 | Modal de compra | Campos y botones del formulario |
+
+Problemas resueltos
+-------------------
+1. URL demasiado estricta
+   La aplicacion puede redirigir a /index.html. Se cambio la validacion exacta por una validacion flexible con include.
+
+2. Alertas inestables
+   La validacion de window.alert era fragil. Se reemplazo por cy.intercept() sobre la peticion addtocart.
+
+3. Flakiness del sitio
+   Se agregaron reintentos y screenshots en puntos clave para facilitar el diagnostico.
+
+Metricas
+--------
+| Indicador | Valor |
+|-----------|-------|
+| Pruebas E2E | 3 |
+| Estado | 100% pasando |
+| Tiempo estimado | 1 a 2 minutos |
+| Screenshots | 9 por ejecucion |
+
+Cobertura actual
+----------------
+- Navegacion y seleccion de productos.
+- Agregar productos al carrito.
+- Validacion de precios y totales.
+- Formulario de checkout.
+- Confirmacion de compra.
+
+Pendientes sugeridos
+--------------------
+- Login y registro desde UI.
+- Filtros por categoria.
+- Eliminacion de productos del carrito.
+- Validacion de campos obligatorios.
+- Manejo de errores de API o datos invalidos.
+- Integracion CI/CD con GitHub Actions.
+
+Comandos utiles
+---------------
+```bash
+npm run test:open
+npm run test:e2e
+npm run test:all:report
+```
+
+Conclusion
+----------
+El flujo E2E principal esta estable y automatizado. La estrategia mas efectiva fue combinar validaciones UI con validaciones de red, evitando depender de elementos temporales como alertas.
